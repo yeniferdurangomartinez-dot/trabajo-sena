@@ -1,0 +1,100 @@
+{% extends "usuarios/base.html" %}
+
+{% block contenido %}
+
+<div class="row justify-content-center">
+
+    <div class="col-md-7">
+
+        <div class="card shadow">
+
+            <div class="card-header bg-success text-white">
+
+                <h3 class="mb-0">
+
+                    {% if formulario.instance.id %}
+                        Editar Usuario
+                    {% else %}
+                        Registrar Usuario
+                    {% endif %}
+
+                </h3>
+
+            </div>
+
+            <div class="card-body">
+
+                <form method="POST">
+
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label class="form-label">Nombre</label>
+                        {{ formulario.nombre }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Apellido</label>
+                        {{ formulario.apellido }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Correo</label>
+                        {{ formulario.correo }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Documento</label>
+                        {{ formulario.documento }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Teléfono</label>
+                        {{ formulario.telefono }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Contraseña</label>
+                        {{ formulario.contrasena }}
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Rol</label>
+                        {{ formulario.rol }}
+                    </div>
+
+                    <div class="form-check mb-4">
+
+                        {{ formulario.activo }}
+
+                        <label class="form-check-label">
+
+                            Usuario Activo
+
+                        </label>
+
+                    </div>
+
+                    <button class="btn btn-success">
+
+                        Guardar
+
+                    </button>
+
+                    <a href="{% url 'lista_usuarios' %}" class="btn btn-secondary">
+
+                        Cancelar
+
+                    </a>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
